@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediGuide - Medicine Information</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="authLayout" class="auth-layout">
+    <div class="brand-panel">
+      <div>
+        <div>MediGuide</div>
+        <h1>Health information, simplified.</h1>
+        <p>Search common symptoms and learn about medication categories, precautions, and when to seek professional care.</p>
+      </div>
+      <small>Educational use only - not a diagnosis or prescription.</small>
+    </div>
+
+    <div class="auth-card-wrap">
+      <div class="auth-card">
+        <h2 id="authTitle">Welcome back</h2>
+        <form id="authForm">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+          </div>
+          <div id="confirmField" class="field hidden">
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" autocomplete="new-password">
+          </div>
+          <button id="authSubmit" class="primary-btn" type="submit">Login</button>
+        </form>
+        <p id="authError" class="error"></p>
+        <p>
+          <span id="authPrompt">New here?</span>
+          <button id="authToggle" class="text-btn" type="button">Create account</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="appLayout" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="logo">MediGuide</div>
+      <nav>
+        <button class="nav-btn active" data-view="search">Medicine search</button>
+        <button class="nav-btn" data-view="saved">Saved medicines</button>
+        <button class="nav-btn" data-view="dashboard">Dashboard</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="nav-btn" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2 id="viewTitle">Medicine search</h2>
+        <div class="topbar-actions">
+          <select id="languageSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="es">Español</option>
+          </select>
+          <span id="currentUser"></span>
+          <button id="printBtn" class="secondary-btn" type="button">Print / PDF</button>
+        </div>
+      </header>
+
+      <section id="searchView">
+        <form id="searchForm" class="search-panel panel">
+          <input id="searchInput" placeholder="Search a symptom or medicine..." aria-label="Search">
+          <button class="primary-btn" type="submit">Search</button>
+        </form>
+        <div id="quickSearch" class="quick-search"></div>
+        <div id="results" class="results-grid"></div>
+      </section>
+
+      <section id="savedView" class="hidden">
+        <div id="savedResults" class="results-grid"></div>
+      </section>
+
+      <section id="dashboardView" class="hidden">
+        <div class="dashboard-grid">
+          <div class="panel stat-card">Medicine records<strong id="medicineCount">0</strong></div>
+          <div class="panel stat-card">Symptom categories<strong id="categoryCount">0</strong></div>
+          <div class="panel stat-card">Your saved items<strong id="savedCount">0</strong></div>
+        </div>
+        <div class="panel table-wrap">
+          <table>
+            <thead><tr><th>Medicine</th><th>Category</th><th>Common symptoms</th></tr></thead>
+            <tbody id="dashboardTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="safety-note">
+        <strong>Medical safety:</strong> This tool provides general educational information, not a diagnosis or prescription.
+        Read the product label and consult a doctor or pharmacist. Seek urgent care for severe symptoms, allergic reactions,
+        breathing difficulty, chest pain, confusion, dehydration, or symptoms that worsen.
+      </div>
+    </main>
+  </section>
+
+  <script src="medicine-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
